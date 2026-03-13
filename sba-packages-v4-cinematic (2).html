@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBA GENIUS — Pick Your Level</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*═══════════════════════════════════════════
+  KEYFRAMES
+═══════════════════════════════════════════*/
+@keyframes fadeUp{from{opacity:0;transform:translateY(55px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slowZoom{0%{transform:scale(1.02)}100%{transform:scale(1.12)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes grain{0%,100%{transform:translate(0,0)}10%{transform:translate(-2%,-3%)}30%{transform:translate(3%,2%)}50%{transform:translate(-3%,1%)}70%{transform:translate(2%,-2%)}90%{transform:translate(-1%,3%)}}
+@keyframes spotlightSweep{0%{left:-40%;opacity:.03}50%{opacity:.07}100%{left:100%;opacity:.03}}
+@keyframes confettiDrop{0%{transform:translateY(-10vh) rotate(0);opacity:.8}100%{transform:translateY(110vh) rotate(1080deg);opacity:0}}
+@keyframes borderGlow{0%,100%{border-color:rgba(201,168,76,.12)}50%{border-color:rgba(201,168,76,.45)}}
+@keyframes lightSweep{0%{left:-100%}100%{left:200%}}
+@keyframes beamRotate{0%{transform:rotate(-15deg) translateX(-20%)}100%{transform:rotate(15deg) translateX(20%)}}
+@keyframes scoreFlash{0%,90%{opacity:.6}95%{opacity:1}100%{opacity:.6}}
+@keyframes glowIn{from{box-shadow:0 0 0 rgba(201,168,76,0)}to{box-shadow:0 0 80px rgba(201,168,76,.15)}}
+
+:root{
+  --black:#000;--rich:#050507;--dark:#0b0b0f;--card:#101015;--card2:#15151b;
+  --border:rgba(255,255,255,.05);--border2:rgba(255,255,255,.1);
+  --text:#f4f4f4;--text2:#7a7a8a;--text3:#4a4a58;--text4:#2a2a35;
+  --gold:#c9a84c;--gold-bright:#e8c95a;--gold-dim:#9a7a30;
+  --green:#00e87b;--green-dim:#00b862;
+  --red:#ff2442;--blue:#4d9eff;--purple:#a855f7;--neon:#bfff00;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Oswald',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* GRAIN */
+.grain{position:fixed;inset:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:10000;animation:grain .35s steps(1) infinite;opacity:.5}
+
+/* REVEAL */
+[data-r]{opacity:0;transform:translateY(45px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+[data-r].v{opacity:1;transform:translateY(0)}
+
+/*═══════════════════════════════════════════
+  HERO — CINEMATIC ARENA ENTRANCE
+═══════════════════════════════════════════*/
+.hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 24px;position:relative;overflow:hidden}
+
+/* Video BG — falls back to image */
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media video,.hero-media img{position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;transform:translate(-50%,-50%);object-fit:cover}
+.hero-media video{opacity:.22;filter:saturate(.3) contrast(1.3)}
+.hero-media img{opacity:.18;filter:saturate(.35) contrast(1.2);animation:slowZoom 25s ease-in-out alternate infinite}
+.hero-media .fallback{display:block}
+.hero-media video ~ .fallback{display:none}
+
+/* Overlay gradients */
+.hero-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 25%,rgba(0,0,0,.6) 65%,var(--black) 100%),radial-gradient(ellipse 45% 35% at 50% 30%,rgba(201,168,76,.08) 0%,transparent 70%)}
+
+/* Stadium light beams */
+.beam{position:absolute;width:200px;height:150vh;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);transform-origin:top center;pointer-events:none;top:-20%;filter:blur(40px)}
+.beam-1{left:15%;animation:beamRotate 12s ease-in-out alternate infinite}
+.beam-2{right:15%;animation:beamRotate 14s ease-in-out alternate-reverse infinite}
+
+/* Spotlight sweep */
+.spot{position:absolute;top:0;width:35%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.035),transparent);animation:spotlightSweep 9s ease-in-out infinite;pointer-events:none}
+
+/* Confetti */
+.cf-field{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cf{position:absolute;animation:confettiDrop linear infinite;opacity:.6}
+.cf:nth-child(1){left:6%;width:5px;height:12px;background:var(--gold);animation-duration:7s;animation-delay:0s}
+.cf:nth-child(2){left:16%;width:8px;height:5px;background:var(--green);animation-duration:6.2s;animation-delay:1s}
+.cf:nth-child(3){left:30%;width:4px;height:10px;background:var(--red);animation-duration:8s;animation-delay:.4s}
+.cf:nth-child(4){left:44%;width:7px;height:4px;background:var(--gold-bright);animation-duration:5.8s;animation-delay:2s}
+.cf:nth-child(5){left:56%;width:6px;height:8px;background:var(--neon);animation-duration:7.4s;animation-delay:2.8s}
+.cf:nth-child(6){left:70%;width:4px;height:11px;background:var(--purple);animation-duration:6.6s;animation-delay:.8s}
+.cf:nth-child(7){left:82%;width:9px;height:5px;background:var(--gold);animation-duration:8.5s;animation-delay:3.2s}
+.cf:nth-child(8){left:48%;width:5px;height:5px;background:var(--blue);border-radius:50%;animation-duration:7.8s;animation-delay:4s}
+.cf:nth-child(9){left:22%;width:6px;height:6px;background:var(--gold-bright);border-radius:50%;animation-duration:5.2s;animation-delay:5s}
+.cf:nth-child(10){left:64%;width:4px;height:9px;background:var(--green);animation-duration:6.8s;animation-delay:1.5s}
+.cf:nth-child(11){left:38%;width:3px;height:8px;background:var(--gold-dim);animation-duration:9s;animation-delay:3.5s}
+.cf:nth-child(12){left:90%;width:7px;height:3px;background:var(--red);animation-duration:6s;animation-delay:4.5s}
+
+.hero-c{position:relative;z-index:2;max-width:780px}
+
+.hero-eye{display:inline-flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);padding:8px 22px;border:1px solid rgba(201,168,76,.2);margin-bottom:34px;animation:fadeIn 1s .3s both}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.4s ease infinite}
+
+.hero h1{font-weight:700;font-size:clamp(56px,14vw,160px);line-height:.84;letter-spacing:-3px;text-transform:uppercase;animation:fadeUp 1.2s cubic-bezier(.16,1,.3,1) .5s both}
+.hero h1 em{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;text-transform:none;letter-spacing:2px;font-size:clamp(48px,12vw,140px);background:linear-gradient(135deg,var(--gold-bright),var(--gold),var(--gold-dim),var(--gold-bright));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:fadeUp 1.2s cubic-bezier(.16,1,.3,1) .7s both,shimmer 5s linear infinite}
+
+.hero-sub{font-family:'Space Mono',monospace;font-size:clamp(12px,1.5vw,15px);color:var(--text2);max-width:420px;margin:26px auto 0;line-height:1.9;letter-spacing:.5px;font-weight:400;animation:fadeUp 1s cubic-bezier(.16,1,.3,1) 1s both}
+
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:42px;animation:fadeUp 1s cubic-bezier(.16,1,.3,1) 1.15s both}
+.bg{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:5px;text-transform:uppercase;padding:16px 38px;text-decoration:none;font-weight:700;position:relative;overflow:hidden;transition:all .35s}
+.bg-gold{color:var(--black);background:var(--gold)}
+.bg-gold::after{content:'';position:absolute;top:0;height:100%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:lightSweep 3.2s ease-in-out infinite}
+.bg-gold:hover{background:var(--gold-bright);box-shadow:0 0 50px rgba(201,168,76,.3)}
+.bg-out{color:var(--gold);border:1px solid rgba(201,168,76,.25)}
+.bg-out:hover{border-color:var(--gold);background:rgba(201,168,76,.06)}
+
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:5px;color:var(--text4);animation:pulse 2.5s ease infinite,fadeIn 1s 2.5s both}
+
+/*═══════════════════════════════════════════
+  MARQUEE
+═══════════════════════════════════════════*/
+.mq{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;background:var(--rich)}
+.mq-i{display:flex;width:max-content;animation:marquee 20s linear infinite}
+.mq-i span{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--text4);white-space:nowrap;padding:0 18px}
+.mq-i .hi{color:var(--gold)}
+
+/*═══════════════════════════════════════════
+  STATEMENT
+═══════════════════════════════════════════*/
+.stmt{padding:130px 24px;text-align:center;max-width:740px;margin:0 auto}
+.stmt h2{font-size:clamp(24px,4.5vw,46px);font-weight:700;text-transform:uppercase;line-height:1.2;letter-spacing:1px}
+.stmt .gl{color:var(--gold)}.stmt .gr{color:var(--green)}
+.stmt p{font-family:'Space Mono',monospace;font-size:13px;color:var(--text2);margin-top:22px;line-height:1.9;letter-spacing:.3px}
+
+/*═══════════════════════════════════════════
+  SCOREBOARD STRIP — "AT A GLANCE"
+═══════════════════════════════════════════*/
+.strip{display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto 100px;padding:0 24px;gap:0}
+.s-item{padding:38px 20px;text-align:center;position:relative;overflow:hidden;border:1px solid var(--border);background:var(--card);transition:all .5s}
+.s-item:hover{background:var(--card2);border-color:var(--border2)}
+.s-item:hover .s-glow{opacity:1}
+
+/* Scoreboard glow line on top */
+.s-glow{position:absolute;top:0;left:20%;right:20%;height:2px;opacity:0;transition:opacity .5s;filter:blur(1px)}
+
+/* Animated dot like live scoreboard */
+.s-live{width:4px;height:4px;border-radius:50%;background:var(--green);display:inline-block;animation:scoreFlash 2s ease infinite;margin-right:6px}
+
+.s-num{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;margin-bottom:10px}
+.s-name{font-size:clamp(28px,3.5vw,40px);font-weight:700;text-transform:uppercase;letter-spacing:3px;line-height:1;margin-bottom:8px}
+.s-price{font-size:34px;font-weight:600;margin-bottom:4px}
+.s-per{font-family:'Space Mono',monospace;font-size:10px;color:var(--text4);letter-spacing:2px;margin-bottom:14px}
+.s-vibe{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--text3);line-height:1.5;max-width:190px;margin:0 auto}
+
+/*═══════════════════════════════════════════
+  PACKAGE SCENES
+═══════════════════════════════════════════*/
+.scene{display:grid;grid-template-columns:1fr 1fr;min-height:580px;position:relative;border-top:1px solid var(--border);overflow:hidden}
+.scene:last-of-type{border-bottom:1px solid var(--border)}
+.scene:nth-child(even){direction:rtl}
+.scene:nth-child(even) > *{direction:ltr}
+
+/* Visual side */
+.scene-vis{position:relative;overflow:hidden;min-height:400px}
+.scene-vis video,.scene-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;filter:saturate(.3);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.scene-vis img.fallback{display:block}
+.scene-vis video ~ img.fallback{display:none}
+.scene:hover .scene-vis img,.scene:hover .scene-vis video{opacity:.3;transform:scale(1.03)}
+
+.scene-overlay{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,var(--black) 100%);z-index:1}
+.scene:nth-child(even) .scene-overlay{background:linear-gradient(-90deg,transparent 0%,var(--black) 100%)}
+
+.scene-label{position:absolute;bottom:28px;left:28px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:5px;text-transform:uppercase;z-index:2}
+
+/* Sparkle dots */
+.sps{position:absolute;inset:0;pointer-events:none;z-index:1}
+.sp{position:absolute;width:3px;height:3px;border-radius:50%;animation:float 4.5s ease-in-out infinite}
+.sp:nth-child(1){top:15%;left:22%;animation-delay:0s}
+.sp:nth-child(2){top:52%;left:62%;animation-delay:1.3s}
+.sp:nth-child(3){top:33%;left:78%;animation-delay:2.6s}
+.sp:nth-child(4){top:70%;left:12%;animation-delay:.7s}
+
+/* Body side */
+.scene-body{padding:58px 46px;display:flex;flex-direction:column;justify-content:center}
+
+.p-name{font-size:clamp(42px,6vw,68px);font-weight:700;text-transform:uppercase;letter-spacing:4px;line-height:1;margin-bottom:6px}
+.p-row{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.p-price{font-size:48px;font-weight:700}
+.p-per{font-family:'Space Mono',monospace;font-size:10px;color:var(--text4);letter-spacing:2px}
+.p-daily{font-family:'Space Mono',monospace;font-size:11px;color:var(--green);margin-bottom:18px}
+.p-vibe{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--gold);line-height:1.5;margin-bottom:26px;max-width:400px}
+
+.p-tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+.p-tags li{font-family:'Space Mono',monospace;font-size:10px;padding:7px 13px;border:1px solid var(--border);color:#999;background:rgba(255,255,255,.015);letter-spacing:.5px;transition:all .3s}
+.p-tags li:hover{border-color:var(--border2);background:rgba(255,255,255,.04)}
+.p-tags li.au{border-color:rgba(201,168,76,.25);color:var(--gold);background:rgba(201,168,76,.035)}
+.p-tags li.gn{border-color:rgba(0,232,123,.18);color:var(--green);background:rgba(0,232,123,.025)}
+
+.p-profit{display:flex;align-items:center;gap:14px;padding-top:22px;border-top:1px solid var(--border)}
+.p-profit-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text4)}
+.p-profit-num{font-size:38px;font-weight:700;color:var(--green)}
+.p-profit-note{font-family:'Space Mono',monospace;font-size:10px;color:var(--text4)}
+
+.p-cta{display:inline-block;margin-top:22px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--black);background:var(--gold);padding:14px 30px;text-decoration:none;transition:all .3s;align-self:flex-start;position:relative;overflow:hidden;font-weight:700}
+.p-cta::after{content:'';position:absolute;top:0;height:100%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);animation:lightSweep 3.5s ease-in-out infinite}
+.p-cta:hover{background:var(--gold-bright);box-shadow:0 0 40px rgba(201,168,76,.2)}
+
+/* ELITE GLOW */
+.scene.elite{animation:borderGlow 4s ease infinite;border-top:2px solid var(--gold)}
+
+/*═══════════════════════════════════════════
+  SAME PLAY DIFFERENT BAG
+═══════════════════════════════════════════*/
+.diff{padding:120px 24px;max-width:860px;margin:0 auto;text-align:center}
+.diff h2{font-size:clamp(28px,5.5vw,52px);font-weight:700;text-transform:uppercase;letter-spacing:3px;margin-bottom:6px}
+.diff-sub{font-family:'Space Mono',monospace;font-size:12px;color:var(--text3);margin-bottom:12px;letter-spacing:.5px}
+.diff-scenario{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:38px}
+.diff-bars{display:flex;flex-direction:column;gap:10px}
+.diff-row{display:grid;grid-template-columns:75px 1fr 95px;align-items:center;gap:14px}
+.diff-lbl{font-size:16px;letter-spacing:3px;text-transform:uppercase;text-align:right;font-weight:600}
+.diff-track{height:52px;background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden}
+.diff-fill{height:100%;display:flex;align-items:center;padding-left:14px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--black);font-weight:700;transform-origin:left;transform:scaleX(0);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
+.diff-fill.go{transform:scaleX(1)}
+.diff-val{text-align:left}
+.diff-num{font-size:24px;font-weight:700;color:var(--green)}
+.diff-plus{font-family:'Space Mono',monospace;font-size:10px;color:var(--gold);display:block}
+
+/*═══════════════════════════════════════════
+  VPN
+═══════════════════════════════════════════*/
+.vpn{padding:100px 24px;text-align:center;position:relative;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--rich)}
+.vpn::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,232,123,.03) 0%,transparent 55%);pointer-events:none}
+.vpn-tag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:6px;text-transform:uppercase;color:var(--green);margin-bottom:14px;position:relative}
+.vpn h2{font-size:clamp(30px,6vw,52px);font-weight:700;text-transform:uppercase;letter-spacing:3px;margin-bottom:4px;position:relative}
+.vpn-big{font-size:52px;font-weight:700;color:var(--green);position:relative;margin-bottom:4px}
+.vpn-note{font-family:'Space Mono',monospace;font-size:11px;color:var(--text4);margin-bottom:34px;position:relative;letter-spacing:1px}
+.vpn-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:620px;margin:0 auto 48px;position:relative}
+.vpn-chips span{font-family:'Space Mono',monospace;font-size:11px;padding:9px 16px;border:1px solid rgba(0,232,123,.12);color:#888;letter-spacing:.5px}
+.buns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:780px;margin:0 auto;position:relative}
+.bu{padding:18px 24px;border:1px solid var(--border);background:var(--card);text-align:center;min-width:140px;transition:border-color .3s}
+.bu:hover{border-color:var(--green)}
+.bu-t{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--text4);margin-bottom:4px;font-weight:500}
+.bu-a{font-size:28px;font-weight:700;color:var(--green)}
+
+/*═══════════════════════════════════════════
+  CLOSING
+═══════════════════════════════════════════*/
+.close{padding:140px 24px;text-align:center;position:relative;overflow:hidden}
+.close::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,.05) 0%,transparent 50%);pointer-events:none}
+.close h2{font-size:clamp(38px,9vw,88px);font-weight:700;text-transform:uppercase;letter-spacing:2px;line-height:.92;margin-bottom:14px;position:relative}
+.close h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;text-transform:none;letter-spacing:2px;color:var(--gold)}
+.close p{font-family:'Space Mono',monospace;font-size:13px;color:var(--text2);max-width:420px;margin:0 auto 42px;line-height:1.9;position:relative;letter-spacing:.3px}
+.close-cta{display:inline-block;position:relative;overflow:hidden;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--black);background:var(--gold);padding:20px 50px;text-decoration:none;font-weight:700;transition:all .35s}
+.close-cta::after{content:'';position:absolute;top:0;height:100%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);animation:lightSweep 3s ease-in-out infinite}
+.close-cta:hover{background:var(--gold-bright);box-shadow:0 0 70px rgba(201,168,76,.3)}
+
+/* FOOTER */
+.ft{border-top:1px solid var(--border);padding:42px 24px;text-align:center}
+.ft-n{font-size:13px;letter-spacing:7px;text-transform:uppercase;color:var(--text4);margin-bottom:6px;font-weight:500}
+.ft a{color:var(--gold);text-decoration:none;font-family:'Space Mono',monospace;font-size:12px}
+.ft .sm{font-family:'Space Mono',monospace;font-size:9px;color:#222;max-width:420px;margin:14px auto 0;line-height:1.6;letter-spacing:.3px}
+
+/* RESPONSIVE */
+@media(max-width:900px){.strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  .scene{grid-template-columns:1fr;min-height:auto}
+  .scene:nth-child(even){direction:ltr}
+  .scene-vis{min-height:260px}
+  .scene-overlay{background:linear-gradient(180deg,transparent 0%,var(--black) 100%)!important}
+  .scene-body{padding:34px 24px}
+  .diff-row{grid-template-columns:55px 1fr 80px}
+  .diff-lbl{font-size:13px;letter-spacing:2px}
+}
+@media(max-width:480px){.strip{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline src="hero-video.mp4" poster="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1920&q=80"></video>
+    <img class="fallback" src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1920&q=80" alt="">
+  </div>
+  <div class="hero-grad"></div>
+  <div class="beam beam-1"></div>
+  <div class="beam beam-2"></div>
+  <div class="spot"></div>
+  <div class="cf-field">
+    <div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div>
+    <div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div><div class="cf"></div>
+    <div class="cf"></div><div class="cf"></div>
+  </div>
+  <div class="hero-c">
+    <div class="hero-eye"><span class="dot"></span>Sports Bet Arbitrage — Live</div>
+    <h1>PICK YOUR<em>Level</em></h1>
+    <p class="hero-sub">Four levels. One guarantee — the math always wins. Your level determines how big you play.</p>
+    <div class="hero-btns">
+      <a href="#levels" class="bg bg-gold">See The Levels</a>
+      <a href="https://sportsbetarbitrage.com" class="bg bg-out">Join Now</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL ↓</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq"><div class="mq-i">
+  <span><span class="hi">NBA</span> • NFL • MLB • NHL • <span class="hi">UFC</span> • SOCCER • TENNIS • <span class="hi">ESPORTS</span> • CRICKET • COLLEGE • <span class="hi">39+ BOOKS</span> • 432 MARKETS • <span class="hi">GUARANTEED PROFIT</span> •&nbsp;</span>
+  <span><span class="hi">NBA</span> • NFL • MLB • NHL • <span class="hi">UFC</span> • SOCCER • TENNIS • <span class="hi">ESPORTS</span> • CRICKET • COLLEGE • <span class="hi">39+ BOOKS</span> • 432 MARKETS • <span class="hi">GUARANTEED PROFIT</span> •&nbsp;</span>
+</div></div>
+
+<!-- STATEMENT -->
+<section class="stmt" data-r>
+  <h2>THIS ISN'T GAMBLING.<br>THIS IS <span class="gl">GUARANTEED</span> <span class="gr">PROFIT.</span></h2>
+  <p>Arbitrage exploits odds differences across sportsbooks so you win on both sides. Every time. Every level returns at least 3× your investment.</p>
+</section>
+
+<!-- AT A GLANCE STRIP -->
+<section class="strip" id="levels">
+  <div class="s-item" data-r style="transition-delay:.05s">
+    <div class="s-glow" style="background:var(--blue)"></div>
+    <div class="s-num" style="color:var(--blue)"><span class="s-live" style="background:var(--blue)"></span>Level 01</div>
+    <div class="s-name" style="color:var(--blue)">Basic</div>
+    <div class="s-price">$1,000</div>
+    <div class="s-per">/ 40 DAYS</div>
+    <div class="s-vibe">"Entry into the game."</div>
+  </div>
+  <div class="s-item" data-r style="transition-delay:.15s">
+    <div class="s-glow" style="background:var(--purple)"></div>
+    <div class="s-num" style="color:var(--purple)"><span class="s-live" style="background:var(--purple)"></span>Level 02</div>
+    <div class="s-name" style="color:var(--purple)">Plus</div>
+    <div class="s-price">$2,000</div>
+    <div class="s-per">/ 40 DAYS</div>
+    <div class="s-vibe">"AI picks your plays."</div>
+  </div>
+  <div class="s-item" data-r style="transition-delay:.25s;border-color:rgba(201,168,76,.15)">
+    <div class="s-glow" style="background:var(--gold);opacity:1"></div>
+    <div class="s-num" style="color:var(--gold)"><span class="s-live"></span>Level 03</div>
+    <div class="s-name" style="color:var(--gold)">Elite</div>
+    <div class="s-price" style="color:var(--gold)">$5,000</div>
+    <div class="s-per">/ 40 DAYS</div>
+    <div class="s-vibe">"Full arsenal. Serious money."</div>
+  </div>
+  <div class="s-item" data-r style="transition-delay:.35s">
+    <div class="s-glow" style="background:var(--red)"></div>
+    <div class="s-num" style="color:var(--red)"><span class="s-live" style="background:var(--red)"></span>Level 04</div>
+    <div class="s-name" style="color:var(--red)">Pro</div>
+    <div class="s-price" style="color:var(--red)">$10,000</div>
+    <div class="s-per">/ 40 DAYS</div>
+    <div class="s-vibe">"The inner circle."</div>
+  </div>
+</section>
+
+<!-- ═══════════ SCENES ═══════════ -->
+
+<!-- BASIC — Entry into the game -->
+<div class="scene" data-r>
+  <div class="scene-vis">
+    <!-- 🎬 BASIC: sportsbook screens / crowd watching / first bet energy -->
+    <img class="fallback" src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1400&q=80" alt="">
+    <div class="scene-overlay"></div>
+    <div class="sps"><div class="sp" style="background:var(--blue)"></div><div class="sp" style="background:var(--blue)"></div><div class="sp" style="background:var(--blue)"></div><div class="sp" style="background:var(--blue)"></div></div>
+    <div class="scene-label" style="color:var(--blue)">Level 01 — The Foundation</div>
+  </div>
+  <div class="scene-body">
+    <div class="p-name" style="color:var(--blue)">Basic</div>
+    <div class="p-row"><div class="p-price">$1,000</div><div class="p-per">/ 40 days</div></div>
+    <div class="p-daily">$25/day</div>
+    <div class="p-vibe">"All books. All sports. You're in the action now."</div>
+    <ul class="p-tags">
+      <li class="au">Up to 3% ROI</li>
+      <li class="au">39+ sportsbooks</li>
+      <li class="au">14 sports</li>
+      <li>Sure bets + short bets</li>
+      <li>BYO parlay + hedge</li>
+      <li>Coach K guidance</li>
+      <li>Full calculator</li>
+      <li>30s refresh</li>
+    </ul>
+    <div class="p-profit"><div><div class="p-profit-lbl">40-Day Target</div><div class="p-profit-num">$4,800+</div></div><div class="p-profit-note">Nearly 5× return</div></div>
+    <a href="https://sportsbetarbitrage.com" class="p-cta">Lock In Basic</a>
+  </div>
+</div>
+
+<!-- PLUS — Momentum -->
+<div class="scene" data-r>
+  <div class="scene-vis">
+    <!-- 🎬 PLUS: intense game watching / group celebrating / momentum energy -->
+    <img class="fallback" src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=1400&q=80" alt="">
+    <div class="scene-overlay"></div>
+    <div class="sps"><div class="sp" style="background:var(--purple)"></div><div class="sp" style="background:var(--purple)"></div><div class="sp" style="background:var(--purple)"></div><div class="sp" style="background:var(--purple)"></div></div>
+    <div class="scene-label" style="color:var(--purple)">Level 02 — Momentum</div>
+  </div>
+  <div class="scene-body">
+    <div class="p-name" style="color:var(--purple)">Plus</div>
+    <div class="p-row"><div class="p-price">$2,000</div><div class="p-per">/ 40 days</div></div>
+    <div class="p-daily">$50/day</div>
+    <div class="p-vibe">"The 5% Theory. AI-powered plays. Now you're playing for real."</div>
+    <ul class="p-tags">
+      <li class="au">Up to 5% ROI</li>
+      <li class="au">Value bets unlocked</li>
+      <li class="au">Middle detection</li>
+      <li class="au">AI synthesis</li>
+      <li>Alt markets</li>
+      <li>SBA parlay builder</li>
+      <li>Full analytics</li>
+      <li>Thursday calls</li>
+    </ul>
+    <div class="p-profit"><div><div class="p-profit-lbl">40-Day Target</div><div class="p-profit-num">$9,000+</div></div><div class="p-profit-note">Value bets add 66% more per play</div></div>
+    <a href="https://sportsbetarbitrage.com" class="p-cta">Lock In Plus</a>
+  </div>
+</div>
+
+<!-- ELITE — Championship -->
+<div class="scene elite" data-r>
+  <div class="scene-vis">
+    <!--
+      🎬 VIDEO SWAP POINT — ELITE
+      This is the championship section. Replace with:
+      champagne spray / confetti explosion / trophy lift / stadium celebration
+      Recommended: 8-15s loop, muted autoplay
+    -->
+    <!-- <video autoplay muted loop playsinline src="YOUR_ELITE_CELEBRATION_VIDEO.mp4"></video> -->
+    <img class="fallback" src="https://images.unsplash.com/photo-1607627000458-210e8d2bdb1d?w=1400&q=80" alt="" style="opacity:.28">
+    <div class="scene-overlay"></div>
+    <div class="sps"><div class="sp" style="background:var(--gold)"></div><div class="sp" style="background:var(--gold-bright)"></div><div class="sp" style="background:var(--gold)"></div><div class="sp" style="background:var(--gold-bright)"></div></div>
+    <div class="scene-label" style="color:var(--gold)">Level 03 — Most Popular</div>
+  </div>
+  <div class="scene-body">
+    <div class="p-name" style="color:var(--gold)">Elite</div>
+    <div class="p-row"><div class="p-price" style="color:var(--gold)">$5,000</div><div class="p-per">/ 40 days</div></div>
+    <div class="p-daily">$125/day</div>
+    <div class="p-vibe">"Full arsenal. Coach K watches your bets live. You're winning now."</div>
+    <ul class="p-tags">
+      <li class="au">10%+ ROI (unlimited)</li>
+      <li class="au">ALL markets + props</li>
+      <li class="au">Double Value bets</li>
+      <li class="au">Power Play</li>
+      <li class="au">Coach K LIVE</li>
+      <li class="gn">Multi-hedge</li>
+      <li class="gn">Jackpot catcher</li>
+      <li>Promo stacking</li>
+      <li>Watch Board</li>
+      <li>Breaking alerts</li>
+      <li>1-on-1 coaching</li>
+    </ul>
+    <div class="p-profit"><div><div class="p-profit-lbl">40-Day Target</div><div class="p-profit-num">$24,000+</div></div><div class="p-profit-note">Double Value + Power Play multiply everything</div></div>
+    <a href="https://sportsbetarbitrage.com" class="p-cta">Lock In Elite</a>
+  </div>
+</div>
+
+<!-- PRO — Inner Circle -->
+<div class="scene" data-r>
+  <div class="scene-vis">
+    <!--
+      🎬 VIDEO SWAP POINT — PRO
+      Replace with: luxury suite / VIP lounge / high-roller environment
+      Recommended: 8-15s loop, muted autoplay
+    -->
+    <!-- <video autoplay muted loop playsinline src="YOUR_PRO_VIP_VIDEO.mp4"></video> -->
+    <img class="fallback" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1400&q=80" alt="" style="filter:saturate(.2) brightness(.7)">
+    <div class="scene-overlay"></div>
+    <div class="sps"><div class="sp" style="background:var(--red)"></div><div class="sp" style="background:var(--gold)"></div><div class="sp" style="background:var(--red)"></div><div class="sp" style="background:var(--gold)"></div></div>
+    <div class="scene-label" style="color:var(--red)">Level 04 — The Inner Circle</div>
+  </div>
+  <div class="scene-body">
+    <div class="p-name" style="color:var(--red)">Pro</div>
+    <div class="p-row"><div class="p-price" style="color:var(--red)">$10,000</div><div class="p-per">/ 40 days</div></div>
+    <div class="p-daily">$250/day</div>
+    <div class="p-vibe">"Hedge fund level. Keith's plays. War Room. You're in the room where money moves."</div>
+    <ul class="p-tags">
+      <li class="au">Everything in Elite</li>
+      <li class="au">Keith's daily picks</li>
+      <li class="au">War Room access</li>
+      <li class="au">Direct line to Keith</li>
+      <li class="gn">5-10 plays/day</li>
+      <li class="gn">Full LLM breakdown</li>
+      <li>Insider alerts</li>
+      <li>API access</li>
+      <li>Webhooks</li>
+      <li>Multi-account (3)</li>
+      <li>5s refresh</li>
+      <li>Priority support</li>
+      <li>Beta features</li>
+    </ul>
+    <div class="p-profit"><div><div class="p-profit-lbl">40-Day Target</div><div class="p-profit-num">$50,000+</div></div><div class="p-profit-note">Keith's picks + full arsenal = max extraction</div></div>
+    <a href="https://sportsbetarbitrage.com" class="p-cta" style="background:var(--red);color:#fff">Lock In Pro</a>
+  </div>
+</div>
+
+<!-- ═══════════ SAME PLAY DIFFERENT BAG ═══════════ -->
+<section class="diff" data-r>
+  <h2>SAME PLAY.<br>DIFFERENT BAG.</h2>
+  <p class="diff-sub">Same opportunity. Your level determines how much you take home.</p>
+  <div class="diff-scenario">+190 / -110 Arb · $1,000 Deployed</div>
+  <div class="diff-bars">
+    <div class="diff-row"><div class="diff-lbl" style="color:var(--blue)">Basic</div><div class="diff-track"><div class="diff-fill" data-w="8" style="background:var(--blue)">SURE BET</div></div><div class="diff-val"><div class="diff-num">$30</div></div></div>
+    <div class="diff-row"><div class="diff-lbl" style="color:var(--purple)">Plus</div><div class="diff-track"><div class="diff-fill" data-w="36" style="background:var(--purple)">VALUE BET</div></div><div class="diff-val"><div class="diff-num">$251</div></div></div>
+    <div class="diff-row"><div class="diff-lbl" style="color:var(--gold)">Elite</div><div class="diff-track"><div class="diff-fill" data-w="65" style="background:var(--gold)">DOUBLE VALUE + POWER</div></div><div class="diff-val"><div class="diff-num">$381</div><span class="diff-plus">+ $3K upside</span></div></div>
+    <div class="diff-row"><div class="diff-lbl" style="color:var(--red)">Pro</div><div class="diff-track"><div class="diff-fill" data-w="100" style="background:var(--red)">KEITH'S STRATEGY + STACK</div></div><div class="diff-val"><div class="diff-num">$500+</div><span class="diff-plus">+ $3.5K upside</span></div></div>
+  </div>
+</section>
+
+<!-- VPN -->
+<section class="vpn" data-r>
+  <div class="vpn-tag">Add-On</div>
+  <h2>VPN ACCESS</h2>
+  <div class="vpn-big">+$1,000</div>
+  <div class="vpn-note">Per 40-day cycle · Add to any level</div>
+  <div class="vpn-chips">
+    <span>🌐 20+ Offshore Books</span><span>💰 Higher Limits</span><span>📈 Softer Lines</span><span>⚡ 2-3× More Volume</span><span>🔒 Secure Setup</span><span>🛡️ Account Safety</span>
+  </div>
+  <div style="font-size:16px;letter-spacing:5px;text-transform:uppercase;color:var(--text4);margin-bottom:18px;position:relative;font-weight:500">Bundle Pricing</div>
+  <div class="buns">
+    <div class="bu"><div class="bu-t">Basic + VPN</div><div class="bu-a">$2,000</div></div>
+    <div class="bu"><div class="bu-t">Plus + VPN</div><div class="bu-a">$3,000</div></div>
+    <div class="bu"><div class="bu-t">Elite + VPN</div><div class="bu-a">$6,000</div></div>
+    <div class="bu"><div class="bu-t">Pro + VPN</div><div class="bu-a">$11,000</div></div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="close" data-r>
+  <h2>STOP WATCHING.<br>START <em>Winning.</em></h2>
+  <p>The math doesn't lie. Every level is profitable. Pick your play and let's go.</p>
+  <a href="https://sportsbetarbitrage.com" class="close-cta">Get Started Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="ft-n">Sports Bet Arbitrage</div>
+  <a href="https://sportsbetarbitrage.com">sportsbetarbitrage.com</a>
+  <p class="sm">Projected profits based on consistent execution. Individual results vary based on bankroll, volume, and market conditions. 40-day billing cycles, not monthly.</p>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// Reveal
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}})},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+
+// Bars
+const d=document.querySelector('.diff');
+if(d){const bo=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('.diff-fill').forEach((f,i)=>{setTimeout(()=>{f.style.width=f.dataset.w+'%';f.classList.add('go')},i*240)});bo.unobserve(x.target)}})},{threshold:.2});bo.observe(d)}
+
+// Parallax
+let t=false;
+window.addEventListener('scroll',()=>{if(!t){requestAnimationFrame(()=>{const s=window.scrollY;const bg=document.querySelector('.hero-media img.fallback, .hero-media video');if(bg&&s<window.innerHeight)bg.style.transform=`translate(-50%,-50%) scale(${1.02+s*.00006}) translateY(${s*.15}px)`;t=false});t=true}},{passive:true});
+</script>
+</body>
+</html>
