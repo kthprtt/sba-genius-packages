@@ -232,6 +232,98 @@ body{font-family:'Oswald',sans-serif;background:var(--black);color:var(--text);o
 .bu-a{font-size:28px;font-weight:700;color:var(--green)}
 
 /*═══════════════════════════════════════════
+  BOOKIE PROGRAM
+═══════════════════════════════════════════*/
+.bookie{padding:0 0 40px;border-top:1px solid var(--border);background:var(--rich);position:relative}
+.bookie::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(201,168,76,.04) 0%,transparent 50%);pointer-events:none}
+.bk-inner{max-width:1000px;margin:0 auto;padding:0 24px}
+
+.bk-hero-block{text-align:center;padding:100px 0 60px;position:relative}
+.bk-eye{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.bk-h{font-size:clamp(34px,7vw,68px);font-weight:700;text-transform:uppercase;letter-spacing:2px;line-height:.92}
+.bk-h em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;text-transform:none;letter-spacing:2px;color:var(--gold)}
+.bk-sub{font-family:'Space Mono',monospace;font-size:13px;color:var(--text2);max-width:500px;margin:20px auto 0;line-height:1.8;letter-spacing:.3px}
+
+/* Steps */
+.bk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-bottom:70px}
+.bk-step{background:var(--card);padding:32px 24px;border:1px solid var(--border)}
+.bk-step-num{font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;margin-bottom:8px}
+.bk-step-title{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.bk-step-desc{font-family:'Space Mono',monospace;font-size:11px;color:var(--text2);line-height:1.7;letter-spacing:.3px}
+
+/* Section blocks */
+.bk-section{margin-bottom:60px}
+.bk-section-label{font-size:clamp(20px,3vw,30px);font-weight:700;text-transform:uppercase;letter-spacing:2px;text-align:center;margin-bottom:6px}
+.bk-section-sub{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3);text-align:center;letter-spacing:.5px;margin-bottom:30px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+
+/* Commission table */
+.bk-table-wrap{overflow-x:auto;margin:0 -24px;padding:0 24px}
+.bk-table{width:100%;border-collapse:collapse;font-family:'Space Mono',monospace;font-size:12px}
+.bk-table thead th{padding:14px 12px;text-align:center;border-bottom:1px solid var(--border);font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--text2)}
+.bk-table thead th:first-child{text-align:left}
+.bk-table .th-sub{font-family:'Space Mono',monospace;font-size:9px;color:var(--text4);letter-spacing:1px;font-weight:400}
+.bk-table tbody td{padding:12px;text-align:center;border-bottom:1px solid var(--border);color:var(--text2)}
+.bk-table tbody td.lvl{text-align:left;color:var(--text);font-weight:700;font-size:13px}
+.bk-table tbody td.hi{color:var(--gold);font-weight:700}
+.bk-table .lvl-tag{font-size:9px;color:var(--green);margin-left:6px;letter-spacing:1px}
+.bk-table.sm{font-size:11px}
+.bk-table.sm thead th{font-size:12px}
+
+/* Commission example */
+.bk-example{margin-bottom:70px}
+.bk-ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.bk-ex-card{background:var(--card);border:1px solid var(--border);padding:24px 16px;text-align:center;transition:border-color .3s}
+.bk-ex-card:hover{border-color:var(--border2)}
+.bk-ex-type{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.bk-ex-amt{font-size:36px;font-weight:700;color:var(--green)}
+.bk-ex-note{font-family:'Space Mono',monospace;font-size:10px;color:var(--text4);margin-top:4px;letter-spacing:.5px}
+.bk-ex-footer{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3);text-align:center;margin-top:18px;letter-spacing:.3px}
+
+/* Ranks */
+.bk-ranks{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
+.bk-rank{background:var(--card);border:1px solid var(--border);padding:20px 10px;text-align:center;transition:all .3s}
+.bk-rank:hover{border-color:var(--border2);background:var(--card2)}
+.bk-rank-icon{font-size:28px;margin-bottom:6px}
+.bk-rank-name{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.bk-rank-req{font-family:'Space Mono',monospace;font-size:9px;color:var(--text4);line-height:1.5;letter-spacing:.3px}
+.bk-rank-bonus{font-family:'Space Mono',monospace;font-size:10px;color:var(--green);margin-top:6px}
+.bk-rank-total{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3);text-align:center;letter-spacing:.3px}
+
+/* Team Volume */
+.bk-tv-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
+.bk-tv{background:var(--card);border:1px solid var(--border);padding:18px 8px;text-align:center}
+.bk-tv-rank{font-size:12px;margin-bottom:6px}
+.bk-tv-pct{font-size:20px;font-weight:700;color:var(--green)}
+.bk-tv-example{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3);text-align:center;letter-spacing:.3px}
+
+/* Fast Start */
+.bk-fs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bk-fs{background:var(--card);border:1px solid var(--border);padding:28px 20px;text-align:center}
+.bk-fs-name{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.bk-fs-req{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:10px;letter-spacing:.3px}
+.bk-fs-amt{font-size:32px;font-weight:700;color:var(--green)}
+
+/* Legend Math */
+.bk-legend{margin-bottom:40px}
+.bk-legend-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.bk-lg-item{background:var(--card);border:1px solid var(--border);padding:24px 16px;text-align:center}
+.bk-lg-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.bk-lg-val{font-size:34px;font-weight:700;color:var(--green)}
+.bk-lg-note{font-family:'Space Mono',monospace;font-size:10px;color:var(--text4);margin-top:4px}
+.bk-legend-total{font-family:'Space Mono',monospace;font-size:13px;color:var(--text2);text-align:center;letter-spacing:.3px}
+
+@media(max-width:768px){
+  .bk-steps{grid-template-columns:1fr}
+  .bk-ex-grid{grid-template-columns:repeat(2,1fr)}
+  .bk-ranks,.bk-tv-grid{grid-template-columns:repeat(4,1fr)}
+  .bk-legend-grid{grid-template-columns:repeat(2,1fr)}
+  .bk-fs-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .bk-ranks,.bk-tv-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/*═══════════════════════════════════════════
   CLOSING
 ═══════════════════════════════════════════*/
 .close{padding:140px 24px;text-align:center;position:relative;overflow:hidden}
@@ -509,10 +601,264 @@ body{font-family:'Oswald',sans-serif;background:var(--black);color:var(--text);o
   </div>
 </section>
 
+<!-- ═══════════ THE BOOKIE PROGRAM ═══════════ -->
+<section class="bookie" data-r>
+  <div class="bk-inner">
+
+    <div class="bk-hero-block">
+      <div class="bk-eye">The Bookie Program</div>
+      <h2 class="bk-h">MAKE MONEY<br>LIKE A <em>Builder.</em></h2>
+      <p class="bk-sub">Help others become bettors. Earn on 7 levels deep. The best comp plan in the industry — because the product sells itself.</p>
+    </div>
+
+    <!-- HOW IT WORKS — 3 Steps -->
+    <div class="bk-steps" data-r>
+      <div class="bk-step">
+        <div class="bk-step-num" style="color:var(--gold)">01</div>
+        <div class="bk-step-title">Share Your Link</div>
+        <div class="bk-step-desc">Every member gets a referral link. Share it anywhere — text, social, in person.</div>
+      </div>
+      <div class="bk-step">
+        <div class="bk-step-num" style="color:var(--green)">02</div>
+        <div class="bk-step-title">They Sign Up</div>
+        <div class="bk-step-desc">When someone joins through your link, they're on your team. You earn commission on their subscription — every 40-day cycle.</div>
+      </div>
+      <div class="bk-step">
+        <div class="bk-step-num" style="color:var(--red)">03</div>
+        <div class="bk-step-title">Build 7 Levels Deep</div>
+        <div class="bk-step-desc">When your people bring people, you earn on that too. 7 levels deep. Your team grows, your income compounds.</div>
+      </div>
+    </div>
+
+    <!-- COMMISSION RATES -->
+    <div class="bk-section" data-r>
+      <div class="bk-section-label">7-Level Commission Structure</div>
+      <div class="bk-section-sub">Earn on every subscription in your organization — 7 levels deep.</div>
+      <div class="bk-table-wrap">
+        <table class="bk-table">
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Standard<br><span class="th-sub">45% Total</span></th>
+              <th>Grandfathered<br><span class="th-sub">55% Total</span></th>
+              <th>Builder<br><span class="th-sub">60% Total</span></th>
+              <th>Ambassador<br><span class="th-sub">60% Total</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="lvl">L1 <span class="lvl-tag">Direct</span></td><td>20%</td><td>25%</td><td>25%</td><td class="hi">30%</td></tr>
+            <tr><td class="lvl">L2</td><td>10%</td><td>10%</td><td>10%</td><td>10%</td></tr>
+            <tr><td class="lvl">L3</td><td>5%</td><td>5%</td><td>5%</td><td>5%</td></tr>
+            <tr><td class="lvl">L4</td><td>3%</td><td>5%</td><td>5%</td><td>5%</td></tr>
+            <tr><td class="lvl">L5</td><td>3%</td><td>5%</td><td>5%</td><td>5%</td></tr>
+            <tr><td class="lvl">L6</td><td>2%</td><td>3%</td><td>5%</td><td>3%</td></tr>
+            <tr><td class="lvl">L7</td><td>2%</td><td>2%</td><td>5%</td><td>2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- COMMISSION EXAMPLE -->
+    <div class="bk-example" data-r>
+      <div class="bk-section-label">What One $10,000 Pro Sale Looks Like</div>
+      <div class="bk-ex-grid">
+        <div class="bk-ex-card">
+          <div class="bk-ex-type">Standard</div>
+          <div class="bk-ex-amt">$4,500</div>
+          <div class="bk-ex-note">Across 7 levels</div>
+        </div>
+        <div class="bk-ex-card">
+          <div class="bk-ex-type">Grandfathered</div>
+          <div class="bk-ex-amt">$5,500</div>
+          <div class="bk-ex-note">Across 7 levels</div>
+        </div>
+        <div class="bk-ex-card" style="border-color:rgba(201,168,76,.3)">
+          <div class="bk-ex-type" style="color:var(--gold)">Builder</div>
+          <div class="bk-ex-amt" style="color:var(--gold)">$6,000</div>
+          <div class="bk-ex-note">Across 7 levels</div>
+        </div>
+        <div class="bk-ex-card" style="border-color:rgba(255,36,66,.3)">
+          <div class="bk-ex-type" style="color:var(--red)">Ambassador</div>
+          <div class="bk-ex-amt" style="color:var(--red)">$6,000</div>
+          <div class="bk-ex-note">L1 alone = $3,000</div>
+        </div>
+      </div>
+      <div class="bk-ex-footer">And that's just ONE sale. Every 40 days it renews — and you earn again.</div>
+    </div>
+
+    <!-- RANK SYSTEM -->
+    <div class="bk-section" data-r>
+      <div class="bk-section-label">Rank Up. Earn More.</div>
+      <div class="bk-section-sub">7 ranks. Each one unlocks higher Team Volume bonuses and rank-up cash.</div>
+      <div class="bk-ranks">
+        <div class="bk-rank">
+          <div class="bk-rank-icon">🌱</div>
+          <div class="bk-rank-name">Rookie</div>
+          <div class="bk-rank-req">Start here</div>
+        </div>
+        <div class="bk-rank">
+          <div class="bk-rank-icon">🔨</div>
+          <div class="bk-rank-name" style="color:var(--blue)">Builder</div>
+          <div class="bk-rank-req">3 directs · 5 in org</div>
+          <div class="bk-rank-bonus">+$50 rank bonus</div>
+        </div>
+        <div class="bk-rank">
+          <div class="bk-rank-icon">⚡</div>
+          <div class="bk-rank-name" style="color:var(--purple)">Hustler</div>
+          <div class="bk-rank-req">8 directs · 20 in org</div>
+          <div class="bk-rank-bonus">+$100 rank bonus</div>
+        </div>
+        <div class="bk-rank">
+          <div class="bk-rank-icon">⭐</div>
+          <div class="bk-rank-name" style="color:#e0e0e0">Leader</div>
+          <div class="bk-rank-req">15 directs · 50 in org</div>
+          <div class="bk-rank-bonus">+$200 rank bonus</div>
+        </div>
+        <div class="bk-rank">
+          <div class="bk-rank-icon">🔥</div>
+          <div class="bk-rank-name" style="color:var(--gold-bright)">Captain</div>
+          <div class="bk-rank-req">30 directs · 100 in org</div>
+          <div class="bk-rank-bonus">+$500 rank bonus</div>
+        </div>
+        <div class="bk-rank">
+          <div class="bk-rank-icon">💎</div>
+          <div class="bk-rank-name" style="color:var(--gold)">Elite</div>
+          <div class="bk-rank-req">50 directs · 200 in org</div>
+          <div class="bk-rank-bonus">+$1,000 rank bonus</div>
+        </div>
+        <div class="bk-rank" style="border-color:rgba(201,168,76,.3)">
+          <div class="bk-rank-icon">👑</div>
+          <div class="bk-rank-name" style="color:var(--red)">Legend</div>
+          <div class="bk-rank-req">100 directs · 400 in org</div>
+          <div class="bk-rank-bonus" style="color:var(--gold)">+$2,500 rank bonus</div>
+        </div>
+      </div>
+      <div class="bk-rank-total">Total rank-up bonuses: <span style="color:var(--green)">$4,350</span> on the way to Legend</div>
+    </div>
+
+    <!-- TEAM VOLUME BONUS -->
+    <div class="bk-section" data-r>
+      <div class="bk-section-label">Team Volume Bonus</div>
+      <div class="bk-section-sub">Earn a percentage of your entire team's revenue — on top of commissions. Grows with rank.</div>
+      <div class="bk-tv-grid">
+        <div class="bk-tv">
+          <div class="bk-tv-rank">🌱 Rookie</div>
+          <div class="bk-tv-pct">0.5%</div>
+        </div>
+        <div class="bk-tv">
+          <div class="bk-tv-rank">🔨 Builder</div>
+          <div class="bk-tv-pct">0.5–1%</div>
+        </div>
+        <div class="bk-tv">
+          <div class="bk-tv-rank">⚡ Hustler</div>
+          <div class="bk-tv-pct">1–1.5%</div>
+        </div>
+        <div class="bk-tv">
+          <div class="bk-tv-rank">⭐ Leader</div>
+          <div class="bk-tv-pct">1.5–2%</div>
+        </div>
+        <div class="bk-tv">
+          <div class="bk-tv-rank">🔥 Captain</div>
+          <div class="bk-tv-pct">2–3%</div>
+        </div>
+        <div class="bk-tv">
+          <div class="bk-tv-rank">💎 Elite</div>
+          <div class="bk-tv-pct">2.5–3.5%</div>
+        </div>
+        <div class="bk-tv" style="border-color:rgba(201,168,76,.3)">
+          <div class="bk-tv-rank">👑 Legend</div>
+          <div class="bk-tv-pct" style="color:var(--gold)">3–4%</div>
+        </div>
+      </div>
+      <div class="bk-tv-example">Example: Legend with $400K team volume × 3.5% = <span style="color:var(--green)">$14,000/month</span> bonus on top of commissions</div>
+    </div>
+
+    <!-- TEAM RANK-UP BONUSES -->
+    <div class="bk-section" data-r>
+      <div class="bk-section-label">Team Rank-Up Bonuses</div>
+      <div class="bk-section-sub">When someone on your team ranks up, YOU get paid too. First time per person, per rank.</div>
+      <div class="bk-table-wrap">
+        <table class="bk-table sm">
+          <thead>
+            <tr>
+              <th>L1 Achieves</th>
+              <th>Standard</th>
+              <th>Grandfathered</th>
+              <th>Builder</th>
+              <th>Ambassador</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="lvl">🔨 Builder</td><td>$10</td><td>$10</td><td>$25</td><td>$50</td></tr>
+            <tr><td class="lvl">⚡ Hustler</td><td>$25</td><td>$50</td><td>$75</td><td>$100</td></tr>
+            <tr><td class="lvl">⭐ Leader</td><td>$50</td><td>$100</td><td>$150</td><td>$250</td></tr>
+            <tr><td class="lvl">🔥 Captain</td><td>$100</td><td>$200</td><td>$300</td><td>$500</td></tr>
+            <tr><td class="lvl">💎 Elite</td><td>$200</td><td>$500</td><td>$750</td><td>$1,000</td></tr>
+            <tr><td class="lvl">👑 Legend</td><td>$500</td><td>$1,000</td><td>$1,500</td><td class="hi">$2,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FAST START -->
+    <div class="bk-section" data-r>
+      <div class="bk-section-label">⚡ Fast Start Bonus</div>
+      <div class="bk-section-sub">New members can earn up to $500 in their first week.</div>
+      <div class="bk-fs-grid">
+        <div class="bk-fs">
+          <div class="bk-fs-name">48-Hour Combo</div>
+          <div class="bk-fs-req">1 bet + 1 signup in 48hrs</div>
+          <div class="bk-fs-amt">$100</div>
+        </div>
+        <div class="bk-fs">
+          <div class="bk-fs-name">7-Day Recruiting</div>
+          <div class="bk-fs-req">5 signups in 7 days</div>
+          <div class="bk-fs-amt">$150</div>
+        </div>
+        <div class="bk-fs" style="border-color:rgba(201,168,76,.3)">
+          <div class="bk-fs-name" style="color:var(--gold)">First Week Warrior</div>
+          <div class="bk-fs-req">Complete BOTH above</div>
+          <div class="bk-fs-amt" style="color:var(--gold)">+$250</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEGEND MATH -->
+    <div class="bk-legend" data-r>
+      <div class="bk-section-label">The Legend Math</div>
+      <div class="bk-section-sub">What a Legend with a 400-person org earning on $1M+ group volume looks like.</div>
+      <div class="bk-legend-grid">
+        <div class="bk-lg-item">
+          <div class="bk-lg-label">7-Level Commissions</div>
+          <div class="bk-lg-val">$30,000+</div>
+          <div class="bk-lg-note">/month</div>
+        </div>
+        <div class="bk-lg-item">
+          <div class="bk-lg-label">Team Volume Bonus</div>
+          <div class="bk-lg-val">$14,000+</div>
+          <div class="bk-lg-note">/month</div>
+        </div>
+        <div class="bk-lg-item">
+          <div class="bk-lg-label">Team Rank-Up Bonuses</div>
+          <div class="bk-lg-val">$3,900</div>
+          <div class="bk-lg-note">per L1 max</div>
+        </div>
+        <div class="bk-lg-item" style="border-color:rgba(0,232,123,.3)">
+          <div class="bk-lg-label">Personal Rank-Up Path</div>
+          <div class="bk-lg-val" style="color:var(--green)">$4,350</div>
+          <div class="bk-lg-note">one-time total</div>
+        </div>
+      </div>
+      <div class="bk-legend-total">Legends earn <span style="color:var(--green)">$40,000+/month</span> — and that's before their own betting profits.</div>
+    </div>
+
+  </div>
+</section>
+
 <!-- CLOSING -->
 <section class="close" data-r>
   <h2>STOP WATCHING.<br>START <em>Winning.</em></h2>
-  <p>The math doesn't lie. Every level is profitable. Pick your play and let's go.</p>
+  <p>Bet smarter. Build bigger. The math doesn't lie — whether you're betting or building, every level pays.</p>
   <a href="https://sportsbetarbitrage.com" class="close-cta">Get Started Now</a>
 </section>
 
